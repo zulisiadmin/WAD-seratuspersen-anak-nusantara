@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Detail Produk — Seratuspersen Anak Nusantara</title>
+<style>
+  :root{
+    --brand:#FFB000;
+    --ink:#0c1728;
+    --muted:#6b7280;
+    --blue:#1f3b63;
+    --primary:#2E5984;
+    --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+
+  /* NAV over white */
+/* ======= NAV OVER HERO (seperti gambar) ======= */
+.nav{
+    width: 90%;
+    position: absolute;
+    inset:16px 16px auto 16px; 
+    height:var(--nav-h);
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    z-index:20;
+    margin: auto;
+}
+/* kotak kiri = logo */
+.logo-box{
+    border-radius:6px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    font-weight:800; 
+    letter-spacing:.3px; 
+    color:#0c1728;
+}
+.logo-box img {
+    width: 250px;
+}
+/* kotak kanan = menu kotak-kotak kecil */
+.nav-right{display:flex; gap:18px; align-items:center}
+.menu-box{
+width:100px; height:20px; border-radius:4px; 
+text-align: center;
+}
+.menu-box a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+
+  /* WRAPPER */
+  main{width:85%;margin:150px auto 64px}
+
+  /* PRODUCT AREA */
+  .product{
+    display:grid;grid-template-columns:800px 1fr;gap:100px;align-items:start;margin-top:6px
+  }
+  .p-media{min-height:360px;display:flex;align-items:center;justify-content:center}
+  .p-media img{max-width:100%;height:auto;display:block}
+
+  .p-title{margin:10px 0 6px;font-size:26px;font-weight:800}
+  .p-price{float:right;color:#1e3a8a;font-weight:800}
+  .p-cat{color:var(--muted);font-size:16px;margin:6px 0 10px}
+  .p-desc{color:#8b96a7;line-height:1.7;margin:0 0 16px; font-size: 18px;}
+
+  .row-qty{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{
+    width:36px;height:36px;border-radius:10px;border:1px solid #d9e1ea;background:#fff;
+    font-size:18px;font-weight:800;cursor:pointer
+  }
+  .stepper input{
+    width:86px;height:42px;border:1px solid #d9e1ea;border-radius:12px;text-align:center;
+    font-weight:800;font-size:16px;color:#1f2a52;outline:none
+  }
+  .button-order {
+    display: flex;
+    justify-content: end;
+  }
+  .btn-order{
+    display:inline-block;
+    margin-top:8px;
+    background:#2a5489;color:#fff;border:none;border-radius:10px;
+    padding:.9rem 3rem;font-weight:800;box-shadow:0 10px 22px rgba(31,59,99,.25);
+    cursor:pointer;
+  }
+  .btn-order:active{transform:translateY(1px)}
+
+  /* REKOMENDASI */
+  .reco{margin-top:80px}
+  .reco h4{text-align:center;margin:6px 0 18px; font-size: 26px;}
+  .reco-list{display:flex;gap:36px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .reco-item{cursor:pointer;opacity:.95;transition:.15s}
+  .reco-item:hover{transform:translateY(-2px);opacity:1}
+  .reco-item img{height:110px;width:auto;display:block}
+
+  /* ===== FOOTER ===== */
+.site-footer{
+  background:var(--primary); color:var(--white);
+  padding:16px 0;
+  margin-top:30px;
+}
+.site-footer__inner{
+  width:min(1100px,92vw); margin:0 auto; text-align:center; font-size:14px;
+}
+
+
+  /* small */
+  @media (max-width: 940px){
+    .product{grid-template-columns:1fr}
+    .p-price{float:none;display:block;margin-top:2px}
+    .menu-boxes .m-box{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo-box"><img src="img/logo.png" alt=""></div>
+  <div class="nav-right">
+    <div class="menu-box" aria-hidden="true"><a href="">Beranda</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Tentang Kami</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Produk Kami</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Layanan Kami</a></div>
+  </div>
+</nav>
+
+<main>
+  <!-- PRODUCT TOP -->
+  <section class="product" id="product">
+    <div class="p-media">
+      <img id="prod-img" src="img/produk-3.png" alt="Yellowfin Tuna">
+    </div>
+
+    <div class="p-info">
+      <div>
+        <span class="p-title" id="prod-title">Yellowfin Tuna</span>
+        <span class="p-price" id="prod-price">Rp. 100.000</span>
+      </div>
+      <div class="p-cat" id="prod-cat">Produk Konsumsi</div>
+      <p class="p-desc" id="prod-desc">
+        Lorem ipsum dolor sit amet consectetur. Sit aenean ultrices donec enim consequat. Suspendisse malesuada
+        duis in amet vel. Potenti imperdiet dictum vulputate sit gravida. Conseq etur quam enim ut ac vel. Mi
+        blandit sed malesuada pulvinar urna lectus. Dictum diam auctor molestie ullamcorper. Luctus id commodo
+        sem morbi eu pulvinar ac.
+      </p>
+
+      <div class="row-qty">
+        <div class="stepper" aria-label="Kuantitas">
+          <button type="button" id="btn-minus" aria-label="Kurangi">−</button>
+          <input type="text" id="qty" value="00" inputmode="numeric" aria-live="polite">
+          <button type="button" id="btn-plus" aria-label="Tambah">+</button>
+        </div>
+      </div>
+      <div class="button-order">
+        <button class="btn-order" id="orderBtn">ORDER</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDED -->
+  <section class="reco">
+    <h4>Rekomendasi Produk</h4>
+    <div class="reco-list" id="reco">
+      <a class="reco-item" data-id="udang" title="Udang">
+        <img src="img/produk-1.png" alt="Udang">
+      </a>
+      <a class="reco-item" data-id="tongkol" title="Tongkol">
+        <img src="img/produk-2.png" alt="Tongkol">
+      </a>
+      <a class="reco-item" data-id="tuna" title="Tuna">
+        <img src="img/produk-4.png" alt="Tuna">
+      </a>
+      <a class="reco-item" data-id="bandeng" title="Bandeng">
+        <img src="img/produk-6.png" alt="Bandeng">
+      </a>
+    </div>
+  </section>
+</main>
+<!-- ========== FOOTER COPYRIGHT ========== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    © <span id="year"></span> Seratuspersen Anak Nusantara • All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // ===== Dummy data
+  const PRODUCTS = {
+    tuna:    { title:'Yellowfin Tuna', price:100000, cat:'Produk Konsumsi', img:'img/produk-3.png', desc:'Tuna sirip kuning segar pilihan untuk konsumsi.' },
+    udang:   { title:'Udang Laut',     price: 78000, cat:'Produk Konsumsi', img:'img/produk-1.png', desc:'Udang laut bersih, siap olah.' },
+    tongkol: { title:'Ikan Tongkol',   price: 52000, cat:'Produk Konsumsi', img:'img/produk-4.png', desc:'Tongkol segar kualitas ekspor.' },
+    bandeng: { title:'Ikan Bandeng',   price: 45000, cat:'Produk Konsumsi', img:'img/produk-5.png', desc:'Bandeng pilihan daging tebal.' }
+  };
+
+  // ===== Helpers
+  const rupiah = n => 'Rp. ' + (n||0).toLocaleString('id-ID');
+  const $ = id => document.getElementById(id);
+
+  // ===== Elemen detail
+  const imgEl = $('prod-img');
+  const tEl   = $('prod-title');
+  const pEl   = $('prod-price');
+  const cEl   = $('prod-cat');
+  const dEl   = $('prod-desc');
+
+  function loadProduct(key){
+    const p = PRODUCTS[key] || PRODUCTS.tuna;
+    imgEl.src        = p.img;
+    tEl.textContent  = p.title;
+    pEl.textContent  = rupiah(p.price);
+    cEl.textContent  = p.cat;
+    dEl.textContent  = p.desc;
+    tEl.dataset.pid  = key;           // simpan id produk aktif
+    setQty(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // === Reco click -> load di halaman ini
+  const reco = document.getElementById('reco');
+  if (reco) {
+    reco.addEventListener('click', (e)=>{
+      const a = e.target.closest('.reco-item');
+      if (!a) return;
+      loadProduct(a.dataset.id);
+      e.preventDefault();
+    });
+  }
+
+  // ===== Qty stepper ("00")
+  const qtyInput = $('qty');
+  const btnMinus = $('btn-minus');
+  const btnPlus  = $('btn-plus');
+
+  function setQty(n){
+    n = Math.max(0, Math.min(99, n|0));
+    qtyInput.value = String(n).padStart(2,'0');
+  }
+  btnMinus.onclick = ()=> setQty(parseInt(qtyInput.value,10)-1);
+  btnPlus.onclick  = ()=> setQty(parseInt(qtyInput.value,10)+1);
+  qtyInput.addEventListener('input', ()=>{
+    const digits = qtyInput.value.replace(/\D/g,'').slice(0,2);
+    setQty(digits === '' ? 0 : parseInt(digits,10));
+  });
+
+  // ===== ORDER -> simpan ke sessionStorage & redirect checkout
+  $('orderBtn').addEventListener('click', ()=>{
+    const qty = parseInt(qtyInput.value, 10) || 0;
+    if (qty <= 0) { alert('Jumlah harus lebih dari 0'); return; }
+
+    const pid = tEl.dataset.pid || 'tuna';
+    const prod = PRODUCTS[pid] || PRODUCTS.tuna;
+
+    const item = {
+      id: pid,
+      name: prod.title,
+      price: prod.price,     // simpan angka (bukan string "Rp.")
+      qty,
+      img: prod.img
+    };
+
+    // Simpan sebagai array items yang akan dibaca checkout.html
+    sessionStorage.setItem('checkout', JSON.stringify([item]));
+
+    // Pindah ke halaman checkout
+    window.location.href = 'checkout.html';
+  });
+
+  // ===== Init: baca ?id=.. (opsional), default tuna
+  (function init(){
+    setQty(0);
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'tuna';
+    loadProduct(id);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — Seratuspersen Anak Nusantara</title>
+<style>
+  :root{
+    --ink:#0c1728;
+    --muted:#6b7280;
+    --line:#e4e7ec;
+    --shadow:0 4px 14px rgba(14,30,58,.10);
+    --primary:#2a5489;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+
+    /* NAV over white */
+/* ======= NAV OVER HERO (seperti gambar) ======= */
+.nav{
+    width: 90%;
+    position: absolute;
+    inset:16px 16px auto 16px; 
+    height:var(--nav-h);
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    z-index:20;
+    margin: auto;
+}
+/* kotak kiri = logo */
+.logo-box{
+    border-radius:6px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    font-weight:800; 
+    letter-spacing:.3px; 
+    color:#0c1728;
+}
+.logo-box img {
+    width: 250px;
+}
+/* kotak kanan = menu kotak-kotak kecil */
+.nav-right{display:flex; gap:18px; align-items:center}
+.menu-box{
+width:100px; height:20px; border-radius:4px; 
+text-align: center;
+}
+.menu-box a {
+  color: var(--primary);
+  text-decoration: none;
+}
+  .wrap{width:85%;margin:120px auto 60px}
+  h2{font-size:18px;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+  /* LEFT FORM */
+  label{display:block;font-size:12px;color:#8b96a7;margin:14px 0 6px}
+  input[type="text"], textarea{
+    width:100%;border:1px solid #d7dce3;border-radius:10px;background:#fff;
+    padding:.85rem 1rem;font-size:14px;box-shadow:var(--shadow);outline:none
+  }
+  input[type="text"]{height:42px}
+  textarea{min-height:120px;resize:vertical}
+  .agree{display:flex;align-items:flex-start;gap:10px;margin:14px 0}
+  .agree input{margin-top:2px}
+
+  /* SUMMARY CARD */
+  .summary{
+    border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;box-shadow:var(--shadow)
+  }
+  .line{height:1px;background:var(--line);margin:8px 0}
+  .item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;margin:6px 0}
+  .item img{width:64px;height:48px;object-fit:contain}
+  .item .name{font-weight:700}
+  .item .qty{font-size:12px;color:#8b96a7}
+  .price{color:#6b7280}
+  .total-row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+  .total-row strong{color:#111827}
+  .pay{
+    margin-top:16px;display:flex;justify-content:flex-end
+  }
+  .btn-pay{
+    background:var(--primary);color:#fff;border:none;border-radius:8px;
+    padding:.9rem 2.2rem;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(42,84,137,.25)
+  }
+  .btn-pay:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .hint{font-size:12px;color:#8b96a7;margin-top:6px}
+</style>
+</head>
+<body>
+    <!-- NAV -->
+<nav class="nav">
+  <div class="logo-box"><img src="img/logo.png" alt=""></div>
+  <div class="nav-right">
+    <div class="menu-box" aria-hidden="true"><a href="">Beranda</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Tentang Kami</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Produk Kami</a></div>
+    <div class="menu-box" aria-hidden="true"><a href="">Layanan Kami</a></div>
+  </div>
+</nav>
+  <div class="wrap">
+    <div class="grid">
+      <!-- LEFT -->
+      <section>
+        <h2>Masukan Data Diri Pemesan</h2>
+        <form id="checkoutForm" novalidate>
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Nama Lengkap">
+
+          <label for="hp">Nomor Handphone</label>
+          <input type="text" id="hp" placeholder="08xxxxxxxxxx" inputmode="tel">
+
+          <label for="alamat">Alamat Lengkap</label>
+          <textarea id="alamat" placeholder="Nama jalan, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea>
+
+          <label class="agree">
+            <input type="checkbox" id="agree">
+            <span>Setuju kebijakan, syarat dan ketentuan yang berlaku</span>
+          </label>
+
+          <p class="hint">* Pastikan data benar untuk memudahkan kurir mengantar pesanan.</p>
+        </form>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="summary">
+        <div id="items"></div>
+
+        <div class="line"></div>
+
+        <div class="total-row"><span>Subtotal :</span><span id="subtotal">Rp0</span></div>
+        <div class="line" style="margin:4px 0"></div>
+        <div class="total-row"><span>Ongkir :</span><span id="shipping">Rp0</span></div>
+        <div class="line" style="margin:4px 0"></div>
+        <div class="total-row"><strong>Jumlah</strong><strong id="grand">Rp0</strong></div>
+
+        <div class="pay">
+          <button class="btn-pay" id="payBtn" disabled>BAYAR</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+  // ===== Helpers
+  const fmt = n => 'Rp.' + (n||0).toLocaleString('id-ID');
+  const byId = id => document.getElementById(id);
+
+  // ===== Load cart from storage or fallback mock
+  function loadCart(){
+    try{
+      const ses = sessionStorage.getItem('checkout');
+      if (ses) return JSON.parse(ses);
+      const loc = localStorage.getItem('cart') || localStorage.getItem('cart:v1');
+      if (loc) return JSON.parse(loc);
+    }catch(e){}
+    // fallback contoh
+    return [
+      { id:'tuna', name:'Yellowfin Tuna', price:200000, qty:2, img:'img/produk-3.png' },
+      { id:'lobster', name:'Lobster', price:50000, qty:1, img:'img/produk-1.png' }
+    ];
+  }
+
+  const state = {
+    items: loadCart(),
+    shipping: 50000
+  };
+
+  // ===== Render items
+  function renderItems(){
+    const box = byId('items');
+    box.innerHTML = '';
+    state.items.forEach(it=>{
+      const row = document.createElement('div');
+      row.className = 'item';
+      row.innerHTML = `
+        <img src="${it.img}" alt="${it.name}">
+        <div>
+          <div class="name">${it.name}</div>
+          <div class="qty">${String(it.qty).padStart(2,'0')}</div>
+        </div>
+        <div class="price">${fmt(it.price)}</div>
+      `;
+      box.appendChild(row);
+    });
+
+    const subtotal = state.items.reduce((a,b)=>a + b.price, 0); // harga contoh sesuai mock (tanpa x qty)
+    byId('subtotal').textContent = fmt(subtotal);
+    byId('shipping').textContent = fmt(state.shipping);
+    byId('grand').textContent = fmt(subtotal + state.shipping);
+  }
+
+  renderItems();
+
+  // ===== Form validation -> enable Pay
+  function isValid(){
+    const nama = byId('nama').value.trim().length >= 3;
+    const hp   = /^\d{9,15}$/.test(byId('hp').value.replace(/\D/g,''));
+    const almt = byId('alamat').value.trim().length >= 10;
+    const agree = byId('agree').checked;
+    return nama && hp && almt && agree;
+  }
+  function updatePayState(){
+    byId('payBtn').disabled = !isValid();
+  }
+  ['nama','hp','alamat','agree'].forEach(id=>{
+    byId(id).addEventListener('input', updatePayState);
+    byId(id).addEventListener('change', updatePayState);
+  });
+  updatePayState();
+
+  // ===== Pay click (demo)
+  byId('payBtn').addEventListener('click', ()=>{
+    const payload = {
+      name: byId('nama').value.trim(),
+      phone: byId('hp').value.trim(),
+      address: byId('alamat').value.trim(),
+      items: state.items,
+      subtotal: byId('subtotal').textContent,
+      shipping: byId('shipping').textContent,
+      total: byId('grand').textContent
+    };
+    alert('Pesanan diproses:\n' + JSON.stringify(payload, null, 2));
+    // TODO: submit ke endpoint backend
+  });
+</script>
+</body>
+</html>
